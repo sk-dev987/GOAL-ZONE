@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoalZone - Store Location</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0e14;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* ===== SCROLLBAR ===== */
+        
+         ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: #0b0e14;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #e63946;
+            border-radius: 10px;
+        }
+        /* ===== HEADER / NAVBAR ===== */
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(11, 14, 20, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            z-index: 999;
+            animation: slideDown 0.6s ease;
+        }
+        
+        @keyframes slideDown {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: #e63946;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #b0b5c0;
+            transition: 0.3s;
+            position: relative;
+            padding: 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0%;
+            height: 2.5px;
+            background: #e63946;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover {
+            color: #fff;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a i {
+            margin-right: 6px;
+            font-size: 13px;
+        }
+        /* ===== LOCATION PAGE ===== */
+        
+        .location-page {
+            padding: 140px 40px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeUp 0.8s ease;
+        }
+        
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .location-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .location-header .badge {
+            display: inline-block;
+            background: rgba(230, 57, 70, 0.18);
+            color: #e63946;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(230, 57, 70, 0.2);
+        }
+        
+        .location-header h1 {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #e63946);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .location-header p {
+            color: #aab0bc;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 12px auto 0;
+        }
+        /* ===== LOCATION GRID ===== */
+        
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        /* ===== MAP SECTION ===== */
+        
+        .map-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.4s;
+            height: 500px;
+        }
+        
+        .map-container:hover {
+            border-color: rgba(230, 57, 70, 0.2);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            filter: grayscale(0.8) invert(0.9);
+        }
+        /* ===== LOCATION INFO ===== */
+        
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 28px 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: 0.4s ease;
+        }
+        
+        .info-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(230, 57, 70, 0.3);
+            transform: translateX(6px);
+        }
+        
+        .info-card .icon {
+            width: 56px;
+            height: 56px;
+            min-width: 56px;
+            background: rgba(230, 57, 70, 0.15);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #e63946;
+        }
+        
+        .info-card .text h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+        
+        .info-card .text p {
+            color: #b0b5c0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        .info-card .text p a {
+            color: #b0b5c0;
+            transition: 0.3s;
+        }
+        
+        .info-card .text p a:hover {
+            color: #e63946;
+        }
+        /* ===== STORE HOURS ===== */
+        
+        .hours-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 28px 30px;
+            transition: 0.4s ease;
+        }
+        
+        .hours-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(230, 57, 70, 0.3);
+        }
+        
+        .hours-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .hours-card h4 i {
+            color: #e63946;
+        }
+        
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            color: #b0b5c0;
+        }
+        
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+        
+        .hours-row .day {
+            font-weight: 600;
+            color: #d0d5dd;
+        }
+        
+        .hours-row .time {
+            color: #b0b5c0;
+        }
+        
+        .hours-row .time.closed {
+            color: #e63946;
+        }
+        /* ===== BRANCHES ===== */
+        
+        .branches-section {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        
+        .branches-section h3 {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        
+        .branch-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: 0.4s ease;
+        }
+        
+        .branch-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(230, 57, 70, 0.3);
+            transform: translateY(-6px);
+        }
+        
+        .branch-card i {
+            font-size: 36px;
+            color: #e63946;
+            margin-bottom: 12px;
+        }
+        
+        .branch-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .branch-card p {
+            color: #b0b5c0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .branch-card .branch-status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .branch-card .branch-status.open {
+            background: rgba(76, 175, 80, 0.15);
+            color: #4caf50;
+        }
+        
+        .branch-card .branch-status.closed {
+            background: rgba(230, 57, 70, 0.15);
+            color: #e63946;
+        }
+        /* ===== BUTTONS GRID ===== */
+        
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        
+        .btn-grid a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #d0d5dd;
+            transition: 0.35s ease;
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        
+        .btn-grid a i {
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        
+        .btn-grid a:hover {
+            background: #e63946;
+            color: #fff;
+            border-color: #e63946;
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 20px 40px -12px rgba(230, 57, 70, 0.35);
+        }
+        
+        .btn-grid a:hover i {
+            transform: rotate(6deg) scale(1.1);
+        }
+        
+        .btn-grid .active-btn {
+            background: #e63946;
+            border-color: #e63946;
+            color: #fff;
+        }
+        
+        .btn-grid .active-btn:hover {
+            background: #c62836;
+            border-color: #c62836;
+        }
+        /* ===== FOOTER ===== */
+        
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            color: #6a707c;
+            background: #080b10;
+        }
+        
+        footer span {
+            color: #e63946;
+        }
+        /* ===== RESPONSIVE ===== */
+        
+        @media (max-width: 992px) {
+            .location-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .map-container {
+                height: 350px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 24px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 12px;
+                justify-content: center;
+            }
+            .nav-links a {
+                font-size: 11px;
+            }
+            .location-page {
+                padding: 120px 20px 60px;
+            }
+            .location-header h1 {
+                font-size: 36px;
+            }
+            .location-header p {
+                font-size: 15px;
+            }
+            .info-card {
+                padding: 20px;
+            }
+            .info-card .icon {
+                width: 44px;
+                height: 44px;
+                min-width: 44px;
+                font-size: 18px;
+            }
+            .hours-card {
+                padding: 20px;
+            }
+            .branches-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .btn-grid a {
+                padding: 12px 20px;
+                font-size: 12px;
+            }
+            .map-container {
+                height: 280px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .location-header h1 {
+                font-size: 28px;
+            }
+            .btn-grid a {
+                padding: 10px 16px;
+                font-size: 11px;
+            }
+            .nav-links a {
+                font-size: 10px;
+            }
+            .branches-grid {
+                grid-template-columns: 1fr;
+            }
+            .map-container {
+                height: 220px;
+            }
+            .hours-row {
+                font-size: 13px;
+                padding: 8px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER / NAV ===== -->
+    <header>
+        <div class="logo">Goal<span>Zone</span></div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+            <a href="location.html"><i class="fas fa-map-marker-alt"></i> Location</a>
+            <a href="products.html"><i class="fas fa-box"></i> Products</a>
+            <a href="shoes.html"><i class="fas fa-shoe-prints"></i> Shoes</a>
+            <a href="training.html"><i class="fas fa-dumbbell"></i> Training</a>
+            <a href="accessories.html"><i class="fas fa-headphones"></i> Accessories</a>
+            <a href="new-arrivals.html"><i class="fas fa-star"></i> New</a>
+            <a href="sale.html"><i class="fas fa-tags"></i> Sale</a>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="signup.html"><i class="fas fa-user-plus"></i> Signup</a>
+            <a href="checkout.html"><i class="fas fa-credit-card"></i> Checkout</a>
+        </div>
+    </header>
+
+    <!-- ===== LOCATION PAGE ===== -->
+    <section class="location-page">
+
+        <div class="location-header">
+            <div class="badge"><i class="fas fa-map-marker-alt"></i> Find Us</div>
+            <h1>Store Location</h1>
+            <p>Visit our flagship store — we'd love to see you!</p>
+        </div>
+
+        <!-- ===== LOCATION GRID ===== -->
+        <div class="location-grid">
+
+            <!-- ===== LEFT: MAP ===== -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.682051854647!2d-0.1276477!3d51.5072178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604b900c9d78f%3A0x4d9d8d6b8e6e8e8e!2sLondon%2C%20UK!5e0!3m2!1sen!2s!4v1710000000000"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <!-- ===== RIGHT: LOCATION INFO ===== -->
+            <div class="location-info">
+
+                <div class="info-card">
+                    <div class="icon"><i class="fas fa-map-pin"></i></div>
+                    <div class="text">
+                        <h4>Address</h4>
+                        <p>123 Football Street,<br />London, UK - W1 2AB</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="text">
+                        <h4>Call Us</h4>
+                        <p><a href="tel:+441234567890">+44 1234 567 890</a></p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="icon"><i class="fas fa-envelope"></i></div>
+                    <div class="text">
+                        <h4>Email Us</h4>
+                        <p><a href="mailto:support@goalzone.com">support@goalzone.com</a></p>
+                    </div>
+                </div>
+
+                <!-- ===== STORE HOURS ===== -->
+                <div class="hours-card">
+                    <h4><i class="fas fa-clock"></i> Store Hours</h4>
+                    <div class="hours-row">
+                        <span class="day">Monday - Friday</span>
+                        <span class="time">9:00 AM - 9:00 PM</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Saturday</span>
+                        <span class="time">10:00 AM - 6:00 PM</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Sunday</span>
+                        <span class="time closed">Closed</span>
+                    </div>
+                    <div class="hours-row" style="border-bottom: none; padding-top: 12px; margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.06);">
+                        <span class="day" style="color: #4caf50;"><i class="fas fa-circle" style="font-size: 10px;"></i> Currently</span>
+                        <span class="time" style="color: #4caf50; font-weight: 600;">Open</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== OTHER BRANCHES ===== -->
+        <div class="branches-section">
+            <h3><i class="fas fa-store-alt"></i> Our Branches</h3>
+            <div class="branches-grid">
+                <div class="branch-card">
+                    <i class="fas fa-store"></i>
+                    <h4>London Flagship</h4>
+                    <p>123 Football Street<br />London, UK</p>
+                    <span class="branch-status open">● Open Now</span>
+                </div>
+                <div class="branch-card">
+                    <i class="fas fa-store"></i>
+                    <h4>Manchester Store</h4>
+                    <p>45 United Road<br />Manchester, UK</p>
+                    <span class="branch-status open">● Open Now</span>
+                </div>
+                <div class="branch-card">
+                    <i class="fas fa-store"></i>
+                    <h4>Birmingham Store</h4>
+                    <p>78 Villa Park<br />Birmingham, UK</p>
+                    <span class="branch-status closed">● Closed</span>
+                </div>
+                <div class="branch-card">
+                    <i class="fas fa-store"></i>
+                    <h4>Liverpool Store</h4>
+                    <p>12 Anfield Road<br />Liverpool, UK</p>
+                    <span class="branch-status open">● Open Now</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ALL PAGE BUTTONS ===== -->
+        <div class="btn-grid">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+            <a href="location.html" class="active-btn"><i class="fas fa-map-marker-alt"></i> Location</a>
+            <a href="products.html"><i class="fas fa-box"></i> Products</a>
+            <a href="shoes.html"><i class="fas fa-shoe-prints"></i> Shoes</a>
+            <a href="training.html"><i class="fas fa-dumbbell"></i> Training</a>
+            <a href="accessories.html"><i class="fas fa-headphones"></i> Accessories</a>
+            <a href="new-arrivals.html"><i class="fas fa-star"></i> New Arrivals</a>
+            <a href="sale.html"><i class="fas fa-tags"></i> Sale</a>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="signup.html"><i class="fas fa-user-plus"></i> Signup</a>
+            <a href="checkout.html"><i class="fas fa-credit-card"></i> Checkout</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        &copy; 2026 <span>GoalZone</span> — All rights reserved. ⚽🥅
+    </footer>
+
+</body>
+
+</html>

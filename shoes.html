@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoalZone - Football Shoes</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0e14;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* ===== SCROLLBAR ===== */
+        
+         ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: #0b0e14;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #e63946;
+            border-radius: 10px;
+        }
+        /* ===== HEADER / NAVBAR ===== */
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(11, 14, 20, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            z-index: 999;
+            animation: slideDown 0.6s ease;
+        }
+        
+        @keyframes slideDown {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: #e63946;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #b0b5c0;
+            transition: 0.3s;
+            position: relative;
+            padding: 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0%;
+            height: 2.5px;
+            background: #e63946;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover {
+            color: #fff;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a i {
+            margin-right: 6px;
+            font-size: 13px;
+        }
+        /* ===== SHOES PAGE ===== */
+        
+        .shoes-page {
+            padding: 140px 40px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeUp 0.8s ease;
+        }
+        
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .shoes-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .shoes-header .badge {
+            display: inline-block;
+            background: rgba(230, 57, 70, 0.18);
+            color: #e63946;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(230, 57, 70, 0.2);
+        }
+        
+        .shoes-header h1 {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #e63946);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .shoes-header p {
+            color: #aab0bc;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 12px auto 0;
+        }
+        /* ===== BRAND FILTERS ===== */
+        
+        .brand-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+        
+        .brand-filters a {
+            padding: 10px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 50px;
+            color: #b0b5c0;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.35s;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .brand-filters a:hover {
+            background: rgba(230, 57, 70, 0.1);
+            border-color: rgba(230, 57, 70, 0.3);
+            color: #fff;
+        }
+        
+        .brand-filters a.active {
+            background: #e63946;
+            border-color: #e63946;
+            color: #fff;
+        }
+        
+        .brand-filters a i {
+            margin-right: 8px;
+        }
+        /* ===== SHOES GRID ===== */
+        
+        .shoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .shoe-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shoe-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(230, 57, 70, 0.3);
+            box-shadow: 0 30px 60px -20px rgba(230, 57, 70, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        
+        .shoe-card .shoe-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #e63946;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .shoe-card .shoe-badge.sale {
+            background: #4caf50;
+        }
+        
+        .shoe-card .shoe-badge.new {
+            background: #f59e0b;
+        }
+        
+        .shoe-card .shoe-icon {
+            font-size: 64px;
+            color: #e63946;
+            margin: 6px 0 14px;
+            display: block;
+            transition: 0.4s;
+        }
+        
+        .shoe-card:hover .shoe-icon {
+            transform: scale(1.1) rotate(-6deg);
+        }
+        
+        .shoe-card .shoe-brand {
+            font-size: 12px;
+            color: #6a707c;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        
+        .shoe-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 4px 0 6px;
+            color: #fff;
+        }
+        
+        .shoe-card .shoe-type {
+            font-size: 13px;
+            color: #b0b5c0;
+            margin-bottom: 10px;
+        }
+        
+        .shoe-card .shoe-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #e63946;
+            margin-bottom: 4px;
+        }
+        
+        .shoe-card .shoe-price .old-price {
+            font-size: 16px;
+            font-weight: 400;
+            color: #6a707c;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        .shoe-card .shoe-sizes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: 12px 0 14px;
+        }
+        
+        .shoe-card .shoe-sizes span {
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #b0b5c0;
+            transition: 0.3s;
+        }
+        
+        .shoe-card .shoe-sizes span:hover {
+            border-color: #e63946;
+            color: #fff;
+        }
+        
+        .shoe-card .shoe-rating {
+            color: #fbbf24;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+        
+        .shoe-card .shoe-rating span {
+            color: #6a707c;
+            font-size: 13px;
+            margin-left: 4px;
+        }
+        
+        .shoe-card .shoe-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .shoe-card .shoe-actions button {
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: 0.35s;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.05);
+            color: #d0d5dd;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .shoe-card .shoe-actions .add-btn {
+            background: #e63946;
+            border-color: #e63946;
+            color: #fff;
+        }
+        
+        .shoe-card .shoe-actions .add-btn:hover {
+            background: #c62836;
+            border-color: #c62836;
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px -8px rgba(230, 57, 70, 0.3);
+        }
+        
+        .shoe-card .shoe-actions .view-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+        /* ===== PAGINATION ===== */
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+        
+        .pagination a {
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            color: #b0b5c0;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        
+        .pagination a:hover {
+            background: rgba(230, 57, 70, 0.15);
+            border-color: #e63946;
+            color: #fff;
+        }
+        
+        .pagination a.active {
+            background: #e63946;
+            border-color: #e63946;
+            color: #fff;
+        }
+        /* ===== BUTTONS GRID ===== */
+        
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        
+        .btn-grid a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #d0d5dd;
+            transition: 0.35s ease;
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        
+        .btn-grid a i {
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        
+        .btn-grid a:hover {
+            background: #e63946;
+            color: #fff;
+            border-color: #e63946;
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 20px 40px -12px rgba(230, 57, 70, 0.35);
+        }
+        
+        .btn-grid a:hover i {
+            transform: rotate(6deg) scale(1.1);
+        }
+        
+        .btn-grid .active-btn {
+            background: #e63946;
+            border-color: #e63946;
+            color: #fff;
+        }
+        
+        .btn-grid .active-btn:hover {
+            background: #c62836;
+            border-color: #c62836;
+        }
+        /* ===== FOOTER ===== */
+        
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            color: #6a707c;
+            background: #080b10;
+        }
+        
+        footer span {
+            color: #e63946;
+        }
+        /* ===== RESPONSIVE ===== */
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 24px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 12px;
+                justify-content: center;
+            }
+            .nav-links a {
+                font-size: 11px;
+            }
+            .shoes-page {
+                padding: 120px 20px 60px;
+            }
+            .shoes-header h1 {
+                font-size: 36px;
+            }
+            .shoes-header p {
+                font-size: 15px;
+            }
+            .brand-filters a {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+            .shoes-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            .shoe-card {
+                padding: 20px 16px;
+            }
+            .shoe-card .shoe-icon {
+                font-size: 48px;
+            }
+            .shoe-card h4 {
+                font-size: 16px;
+            }
+            .shoe-card .shoe-price {
+                font-size: 20px;
+            }
+            .shoe-card .shoe-actions {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .shoe-card .shoe-actions button {
+                padding: 10px 16px;
+                font-size: 12px;
+                justify-content: center;
+            }
+            .shoe-card .shoe-sizes span {
+                font-size: 10px;
+                padding: 3px 10px;
+            }
+            .btn-grid a {
+                padding: 12px 20px;
+                font-size: 12px;
+            }
+            .pagination a {
+                padding: 8px 14px;
+                font-size: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .shoes-header h1 {
+                font-size: 28px;
+            }
+            .btn-grid a {
+                padding: 10px 16px;
+                font-size: 11px;
+            }
+            .nav-links a {
+                font-size: 10px;
+            }
+            .shoes-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+            .shoe-card {
+                padding: 14px 12px;
+            }
+            .shoe-card .shoe-icon {
+                font-size: 34px;
+            }
+            .shoe-card h4 {
+                font-size: 13px;
+            }
+            .shoe-card .shoe-price {
+                font-size: 16px;
+            }
+            .shoe-card .shoe-price .old-price {
+                font-size: 12px;
+            }
+            .shoe-card .shoe-actions button {
+                padding: 8px 12px;
+                font-size: 10px;
+            }
+            .shoe-card .shoe-badge {
+                font-size: 8px;
+                padding: 3px 10px;
+                top: 10px;
+                right: 10px;
+            }
+            .shoe-card .shoe-sizes span {
+                font-size: 9px;
+                padding: 2px 8px;
+            }
+            .brand-filters a {
+                padding: 6px 12px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER / NAV ===== -->
+    <header>
+        <div class="logo">Goal<span>Zone</span></div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+            <a href="location.html"><i class="fas fa-map-marker-alt"></i> Location</a>
+            <a href="products.html"><i class="fas fa-box"></i> Products</a>
+            <a href="shoes.html"><i class="fas fa-shoe-prints"></i> Shoes</a>
+            <a href="training.html"><i class="fas fa-dumbbell"></i> Training</a>
+            <a href="accessories.html"><i class="fas fa-headphones"></i> Accessories</a>
+            <a href="new-arrivals.html"><i class="fas fa-star"></i> New</a>
+            <a href="sale.html"><i class="fas fa-tags"></i> Sale</a>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="signup.html"><i class="fas fa-user-plus"></i> Signup</a>
+            <a href="checkout.html"><i class="fas fa-credit-card"></i> Checkout</a>
+        </div>
+    </header>
+
+    <!-- ===== SHOES PAGE ===== -->
+    <section class="shoes-page">
+
+        <div class="shoes-header">
+            <div class="badge"><i class="fas fa-shoe-prints"></i> Performance Footwear</div>
+            <h1>Football Shoes</h1>
+            <p>Find your perfect fit — elite boots for every position.</p>
+        </div>
+
+        <!-- ===== BRAND FILTERS ===== -->
+        <div class="brand-filters">
+            <a href="#" class="active"><i class="fas fa-th-large"></i> All</a>
+            <a href="#"><i class="fas fa-check"></i> Nike</a>
+            <a href="#"><i class="fas fa-check"></i> Adidas</a>
+            <a href="#"><i class="fas fa-check"></i> Puma</a>
+            <a href="#"><i class="fas fa-check"></i> New Balance</a>
+            <a href="#"><i class="fas fa-check"></i> Under Armour</a>
+        </div>
+
+        <!-- ===== SHOES GRID ===== -->
+        <div class="shoes-grid">
+
+            <!-- SHOE 1 -->
+            <div class="shoe-card">
+                <span class="shoe-badge">Best Seller</span>
+                <i class="fas fa-shoe-prints shoe-icon"></i>
+                <div class="shoe-brand">Nike</div>
+                <h4>Mercurial Superfly</h4>
+                <div class="shoe-type">FG - Firm Ground</div>
+                <div class="shoe-price">$249.99</div>
+                <div class="shoe-sizes">
+                    <span>UK 6</span>
+                    <span>UK 7</span>
+                    <span>UK 8</span>
+                    <span>UK 9</span>
+                    <span>UK 10</span>
+                </div>
+                <div class="shoe-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span>(128)</span>
+                </div>
+                <div class="shoe-actions">
+                    <button class="add-btn"><i class="fas fa-shopping-cart"></i> Add</button>
+                    <button class="view-btn"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <!-- SHOE 2 -->
+            <div class="shoe-card">
+                <span class="shoe-badge sale">Sale</span>
+                <i class="fas fa-shoe-prints shoe-icon"></i>
+                <div class="shoe-brand">Adidas</div>
+                <h4>Predator Edge</h4>
+                <div class="shoe-type">FG - Firm Ground</div>
+                <div class="shoe-price">$279.99 <span class="old-price">$329.99</span></div>
+                <div class="shoe-sizes">
+                    <span>UK 6</span>
+                    <span>UK 7</span>
+                    <span>UK 8</span>
+                    <span>UK 9</span>
+                    <span>UK 10</span>
+                </div>
+                <div class="shoe-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span>(94)</span>
+                </div>
+                <div class="shoe-actions">
+                    <button class="add-btn"><i class="fas fa-shopping-cart"></i> Add</button>
+                    <button class="view-btn"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <!-- SHOE 3 -->
+            <div class="shoe-card">
+                <span class="shoe-badge new">New</span>
+                <i class="fas fa-shoe-prints shoe-icon"></i>
+                <div class="shoe-brand">Puma</div>
+                <h4>Ultra Ultimate</h4>
+                <div class="shoe-type">FG - Firm Ground</div>
+                <div class="shoe-price">$219.99</div>
+                <div class="shoe-sizes">
+                    <span>UK 6</span>
+                    <span>UK 7</span>
+                    <span>UK 8</span>
+                    <span>UK 9</span>
+                    <span>UK 10</span>
+                </div>
+                <div class="shoe-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span>(67)</span>
+                </div>
+                <div class="shoe-actions">
+                    <button class="add-btn"><i class="fas fa-shopping-cart"></i> Add</button>
+                    <button class="view-btn"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <!-- SHOE 4 -->
+            <div class="shoe-card">
+                <i class="fas fa-shoe-prints shoe-icon"></i>
+                <div class="shoe-brand">New Balance</div>
+                <h4>Furon v7</h4>
+                <div class="shoe-type">FG - Firm Ground</div>
+                <div class="shoe-price">$199.99</div>
+                <div class="shoe-sizes">
+                    <span>UK 6</span>
+                    <span>UK 7</span>
+                    <span>UK 8</span>
+                    <span>UK 9</span>
+                    <span>UK 10</span>
+                </div>
+                <div class="shoe-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span>(45)</span>
+                </div>
+                <div class="shoe-actions">
+                    <button class="add-btn"><i class="fas fa-shopping-cart"></i> Add</button>
+                    <button class="view-btn"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <!-- SHOE 5 -->
+            <div class="shoe-card">
+                <span class="shoe-badge sale">Sale</span>
+                <i class="fas fa-shoe-prints shoe-icon"></i>
+                <div class="shoe-brand">Adidas</div>
+                <h4>X Speedflow</h4>
+                <div class="shoe-type">FG - Firm Ground</div>
+                <div class="shoe-price">$189.99 <span class="old-price">$249.99</span></div>
+                <div class="shoe-sizes">
+                    <span>UK 6</span>
+                    <span>UK 7</span>
+                    <span>UK 8</span>
+                    <span>UK 9</span>
+                    <span>UK 10</span>
+                </div>
+                <div class="shoe-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span>(156)</span>
+                </div>
+                <div class="shoe-actions">
+                    <button class="add-btn"><i class="fas fa-shopping-cart"></i> Add</button>
+                    <button class="view-btn"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <!-- SHOE 6 -->
+            <div class="shoe-card">
+                <span class="shoe-badge">Best Seller</span>
+                <i class="fas fa-shoe-prints shoe-icon"></i>
+                <div class="shoe-brand">Nike</div>
+                <h4>Phantom GX</h4>
+                <div class="shoe-type">FG - Firm Ground</div>
+                <div class="shoe-price">$259.99</div>
+                <div class="shoe-sizes">
+                    <span>UK 6</span>
+                    <span>UK 7</span>
+                    <span>UK 8</span>
+                    <span>UK 9</span>
+                    <span>UK 10</span>
+                </div>
+                <div class="shoe-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span>(82)</span>
+                </div>
+                <div class="shoe-actions">
+                    <button class="add-btn"><i class="fas fa-shopping-cart"></i> Add</button>
+                    <button class="view-btn"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <!-- SHOE 7 -->
+            <div class="shoe-card">
+                <span class="shoe-badge new">New</span>
+                <i class="fas fa-shoe-prints shoe-icon"></i>
+                <div class="shoe-brand">Puma</div>
+                <h4>Future Z</h4>
+                <div class="shoe-type">FG - Firm Ground</div>
+                <div class="shoe-price">$229.99</div>
+                <div class="shoe-sizes">
+                    <span>UK 6</span>
+                    <span>UK 7</span>
+                    <span>UK 8</span>
+                    <span>UK 9</span>
+                    <span>UK 10</span>
+                </div>
+                <div class="shoe-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span>(38)</span>
+                </div>
+                <div class="shoe-actions">
+                    <button class="add-btn"><i class="fas fa-shopping-cart"></i> Add</button>
+                    <button class="view-btn"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <!-- SHOE 8 -->
+            <div class="shoe-card">
+                <i class="fas fa-shoe-prints shoe-icon"></i>
+                <div class="shoe-brand">Under Armour</div>
+                <h4>Magnetico Pro</h4>
+                <div class="shoe-type">FG - Firm Ground</div>
+                <div class="shoe-price">$169.99</div>
+                <div class="shoe-sizes">
+                    <span>UK 6</span>
+                    <span>UK 7</span>
+                    <span>UK 8</span>
+                    <span>UK 9</span>
+                    <span>UK 10</span>
+                </div>
+                <div class="shoe-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span>(29)</span>
+                </div>
+                <div class="shoe-actions">
+                    <button class="add-btn"><i class="fas fa-shopping-cart"></i> Add</button>
+                    <button class="view-btn"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PAGINATION ===== -->
+        <div class="pagination">
+            <a href="#">←</a>
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">→</a>
+        </div>
+
+        <!-- ===== ALL PAGE BUTTONS ===== -->
+        <div class="btn-grid">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+            <a href="location.html"><i class="fas fa-map-marker-alt"></i> Location</a>
+            <a href="products.html"><i class="fas fa-box"></i> Products</a>
+            <a href="shoes.html" class="active-btn"><i class="fas fa-shoe-prints"></i> Shoes</a>
+            <a href="training.html"><i class="fas fa-dumbbell"></i> Training</a>
+            <a href="accessories.html"><i class="fas fa-headphones"></i> Accessories</a>
+            <a href="new-arrivals.html"><i class="fas fa-star"></i> New Arrivals</a>
+            <a href="sale.html"><i class="fas fa-tags"></i> Sale</a>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="signup.html"><i class="fas fa-user-plus"></i> Signup</a>
+            <a href="checkout.html"><i class="fas fa-credit-card"></i> Checkout</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        &copy; 2026 <span>GoalZone</span> — All rights reserved. ⚽🥅
+    </footer>
+
+</body>
+
+</html>
